@@ -1,60 +1,685 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel_Session — Windows Setup Guide
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+GitHub: https://github.com/J-Dattani/Laravel_Session
 
-## About Laravel
+This project is run directly with Laravel's built-in server.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**You do NOT need to put the project inside `htdocs` or `www`.**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project is started with:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```cmd
+php artisan serve --host=0.0.0.0
+```
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 1. Install the required software
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Install these first:
 
-## Laravel Sponsors
+| Software | Download |
+|---|---|
+| Git for Windows | https://git-scm.com/install/windows |
+| PHP | https://www.php.net/downloads.php |
+| Composer | https://getcomposer.org/download/ |
+| XAMPP | https://www.apachefriends.org/download.html |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+# 2. Install Git
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Download:
 
-## Contributing
+https://git-scm.com/install/windows
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Install Git with the normal/default options.
 
-## Code of Conduct
+Open **CMD** and check:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```cmd
+git --version
+```
 
-## Security Vulnerabilities
+You should get a Git version.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+# 3. Install XAMPP
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# Laravel_Session" 
+Download:
+
+https://www.apachefriends.org/download.html
+
+Install XAMPP, for example:
+
+```text
+C:\xampp
+```
+
+XAMPP gives you:
+
+- PHP
+- MySQL/MariaDB
+- phpMyAdmin
+
+Open XAMPP Control Panel.
+
+For the database, start:
+
+```text
+MySQL
+```
+
+You do **not** need to start Apache to run this project with `php artisan serve`.
+
+---
+
+# 4. Check PHP
+
+If you installed XAMPP in `C:\xampp`, run:
+
+```cmd
+C:\xampp\php\php.exe -v
+```
+
+You should see the PHP version.
+
+Then check what Windows uses for `php`:
+
+```cmd
+php -v
+```
+
+If `php` is not recognized, add this folder to Windows PATH:
+
+```text
+C:\xampp\php
+```
+
+Then close CMD and open a new CMD window.
+
+Check again:
+
+```cmd
+php -v
+```
+
+Also check:
+
+```cmd
+where php
+```
+
+---
+
+# 5. Install Composer
+
+Download:
+
+https://getcomposer.org/download/
+
+For Windows, use the Composer installer.
+
+During installation, select your PHP executable if asked.
+
+For XAMPP this is normally:
+
+```text
+C:\xampp\php\php.exe
+```
+
+Close CMD after installation and open a new CMD window.
+
+Check:
+
+```cmd
+composer --version
+```
+
+Also check:
+
+```cmd
+php -v
+```
+
+---
+
+# 6. Clone the project
+
+You can put the project anywhere. **It does not have to be in `htdocs` or `www`.**
+
+Example:
+
+```cmd
+cd C:\
+git clone https://github.com/J-Dattani/Laravel_Session.git
+cd Laravel_Session
+```
+
+Or use another folder, for example:
+
+```cmd
+mkdir C:\Projects
+cd C:\Projects
+git clone https://github.com/J-Dattani/Laravel_Session.git
+cd Laravel_Session
+```
+
+Check that you are inside the project:
+
+```cmd
+dir
+```
+
+You should see Laravel files, including `artisan` and `composer.json`.
+
+---
+
+# 7. Install the Laravel project dependencies
+
+Inside the project folder, run:
+
+```cmd
+composer install
+```
+
+Wait for Composer to finish.
+
+If it finishes successfully, the PHP/Laravel packages are installed.
+
+---
+
+# 8. Create the `.env` file
+
+Laravel uses `.env` for local configuration.
+
+First check whether the project already has one:
+
+```cmd
+dir /a
+```
+
+If `.env` does not exist and `.env.example` exists, run:
+
+```cmd
+copy .env.example .env
+```
+
+Then generate the Laravel application key:
+
+```cmd
+php artisan key:generate
+```
+
+Check:
+
+```cmd
+php artisan about
+```
+
+If the command works, Laravel is loading correctly.
+
+---
+
+# 9. Create the Laravel database in phpMyAdmin
+
+Start **MySQL** in the XAMPP Control Panel.
+
+Open phpMyAdmin in your browser:
+
+```text
+http://localhost/phpmyadmin
+```
+
+### Create the database
+
+1. Open **phpMyAdmin**.
+2. Click **New** in the left sidebar.
+3. Enter a database name.
+
+```text
+laravel
+```
+
+4. For **Collation**, `utf8mb4_unicode_ci` is a good default for a Laravel/MySQL database.
+5. Click **Create**.
+
+You should now see the new database in the left sidebar.
+
+### Configure Laravel `.env`
+
+Open the project `.env` file and set the database configuration. For the normal local XAMPP MySQL setup, use:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+The important part is:
+
+```env
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### About `DB_USERNAME` and `DB_PASSWORD`
+
+For a default XAMPP local MySQL setup, the username is commonly:
+
+```env
+DB_USERNAME=root
+```
+
+The password is commonly blank, so leave it as:
+
+```env
+DB_PASSWORD=
+```
+
+Do **not** type a space or quotes after `=` when the password is blank.
+
+If you changed the MySQL root password in XAMPP, put that password after `DB_PASSWORD=` instead.
+
+### Check the database connection
+
+After saving `.env`, run:
+
+```cmd
+php artisan optimize:clear
+php artisan migrate
+```
+
+If the migration completes successfully, Laravel can connect to the database.
+
+# 10. Run the database migrations
+
+From the project folder:
+
+```cmd
+php artisan migrate
+```
+
+If the project already contains seeders and needs sample/default data, use:
+
+```cmd
+php artisan db:seed
+```
+
+Or, when appropriate for the project:
+
+```cmd
+php artisan migrate --seed
+```
+
+Do not use `migrate:fresh` unless you are okay with existing tables/data being deleted.
+
+---
+
+# 11. Storage link
+
+Some Laravel projects need the public storage link.
+
+Run:
+
+```cmd
+php artisan storage:link
+```
+
+If Laravel says the link already exists, that is normally fine.
+
+---
+
+# 12. Clear Laravel caches
+
+After changing `.env` or configuration, run:
+
+```cmd
+php artisan optimize:clear
+```
+
+---
+
+# 13. Start the project
+
+Go to the project directory:
+
+```cmd
+cd C:\Projects\Laravel_Session
+```
+
+Use your actual project path if different.
+
+Start Laravel on all network interfaces:
+
+```cmd
+php artisan serve --host=0.0.0.0
+```
+
+Laravel will normally show a URL such as:
+
+```text
+INFO  Server running on [http://0.0.0.0:8000].
+```
+
+### Open the project on the same PC
+
+Use:
+
+```text
+http://127.0.0.1:8000
+```
+
+or:
+
+```text
+http://localhost:8000
+```
+
+### Open the project from another device on the same network
+
+Find the Windows PC's local IP:
+
+```cmd
+ipconfig
+```
+
+Look for the IPv4 Address, for example:
+
+```text
+192.168.1.50
+```
+
+Then another device can open:
+
+```text
+http://192.168.1.50:8000
+```
+
+Windows Firewall may ask for permission the first time. Allow access on the appropriate private network if you want other devices on your LAN to connect.
+
+---
+
+# 14. Stop the Laravel server
+
+In the CMD window running Laravel, press:
+
+```text
+Ctrl + C
+```
+
+---
+
+# 15. Start it again later
+
+Every time you want to run the project:
+
+```cmd
+cd C:\Projects\Laravel_Session
+php artisan serve --host=0.0.0.0
+```
+
+Replace the path with your actual project folder.
+
+---
+
+# 16. Updating the project from GitHub
+
+Go to the project folder:
+
+```cmd
+cd C:\Projects\Laravel_Session
+```
+
+Pull the latest code:
+
+```cmd
+git pull
+```
+
+Then update PHP dependencies:
+
+```cmd
+composer install
+```
+
+If the project has changed its database structure, run:
+
+```cmd
+php artisan migrate
+```
+
+Then clear caches:
+
+```cmd
+php artisan optimize:clear
+```
+
+---
+
+# 17. Useful Laravel commands
+
+Check Laravel:
+
+```cmd
+php artisan --version
+```
+
+List all Artisan commands:
+
+```cmd
+php artisan list
+```
+
+Check routes:
+
+```cmd
+php artisan route:list
+```
+
+Clear caches:
+
+```cmd
+php artisan optimize:clear
+```
+
+Run migrations:
+
+```cmd
+php artisan migrate
+```
+
+Create storage link:
+
+```cmd
+php artisan storage:link
+```
+
+Start server:
+
+```cmd
+php artisan serve --host=0.0.0.0
+```
+
+---
+
+# 18. Common errors
+
+## `php is not recognized`
+
+Check:
+
+```cmd
+where php
+```
+
+If nothing is returned, add your PHP folder to PATH.
+
+For XAMPP:
+
+```text
+C:\xampp\php
+```
+
+Close CMD and open it again.
+
+---
+
+## `composer is not recognized`
+
+Reinstall Composer from:
+
+https://getcomposer.org/download/
+
+Then close and reopen CMD.
+
+Check:
+
+```cmd
+composer --version
+```
+
+---
+
+## `Could not open input file: artisan`
+
+You are not inside the Laravel project folder.
+
+Run:
+
+```cmd
+dir
+```
+
+You should see:
+
+```text
+artisan
+composer.json
+```
+
+Then run the Artisan command again.
+
+---
+
+## `No application encryption key has been specified`
+
+Run:
+
+```cmd
+php artisan key:generate
+```
+
+---
+
+## Database connection error
+
+Check these values in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Make sure MySQL is running in XAMPP.
+
+Then run:
+
+```cmd
+php artisan optimize:clear
+```
+
+---
+
+## Port 8000 is already being used
+
+Use another port:
+
+```cmd
+php artisan serve --host=0.0.0.0 --port=8001
+```
+
+Open:
+
+```text
+http://127.0.0.1:8001
+```
+
+---
+
+# 19. Google Drive files
+
+The provided Drive files:
+
+1. https://drive.google.com/file/d/1vJiVS9n35kIDRSWDM0olnUGxjHh-HfqF/view
+2. https://drive.google.com/file/d/1LqqAZeyJhqChTiP4pIT9qBCYKZQEwZoJ/view
+3. https://drive.google.com/file/d/1Bl8MNp5Qawo9S0ROVOh-jwW83xEhO3AZ/view
+4. https://drive.google.com/file/d/1ciS5KeVq2rGu_evlMR9KHDaLEAx42l3D/viewn
+
+The fourth link was provided with `viewn` at the end. If that was a typo, replace it with the correct Google Drive URL.
+
+---
+
+# 20. Complete setup — copy/paste version
+
+After Git, XAMPP/PHP, and Composer are installed:
+
+```cmd
+cd C:\Projects
+git clone https://github.com/J-Dattani/Laravel_Session.git
+cd Laravel_Session
+composer install
+copy .env.example .env
+php artisan key:generate
+```
+
+Configure the database in `.env`, start MySQL in XAMPP, then:
+
+```cmd
+php artisan migrate
+php artisan storage:link
+php artisan optimize:clear
+php artisan serve --host=0.0.0.0
+```
+
+Open on the same PC:
+
+```text
+http://127.0.0.1:8000
+```
+
+Open from another device on the same network:
+
+```text
+http://YOUR-PC-IP:8000
+```
+
+Example:
+
+```text
+http://192.168.1.50:8000
+```
+
+---
+
+# Requirements summary
+
+```text
+Git       -> clone the project
+XAMPP     -> PHP + MySQL/MariaDB + phpMyAdmin
+Composer  -> install Laravel/PHP dependencies
+Laravel   -> project framework
+Node/npm  -> NOT required for this setup
+Apache    -> NOT required to serve this project
+htdocs    -> NOT required
+www       -> NOT required
+```
